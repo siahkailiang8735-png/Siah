@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Resume</title>
+
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <style>
+        .hero-banner{
+            background-color: rgb(92, 91, 91);
+            color: aliceblue;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .hero-banner img{
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid whitesmoke;
+        }
+    </style>
+
+</head>
+<body>
+    <!--
+    -Home
+    -Personal
+    -Skills
+    -Contact
+    
+    SPA -Single Page architecture
+    -->
+
+    <!--Homepage-->
+
+    <div data-role="page" id="home">
+        <div data-role="header" data-theme="a">
+            <h1>My Resume</h1>
+        </div>
+
+        <div class="hero-banner">
+            <img src="Screenshot 2025-03-02 015631.png" alt="pic1">
+            <h2>Siah Kai Liang</h2>
+            <p>Jabatan Teknologi Maklumat & Komunikasi</p>
+        </div>
+
+        <div data-role="main" class="ui-content">
+            <ul data-role="listview" data-inset="true">
+                <li data-role="list-divider">Menu Utama</li>
+                <li><a href="#personal" data-transition="flip"> Maklumat Peribadi</a></li>
+                 <li><a href="#skills" data-transition="slide"> Kemahiran IT</a></li>
+                  <li><a href="#contact" data-transition="slide"> Hubungi Saya</a></li>
+            </ul>
+        </div>
+
+        <div data-role="footer" data-position="fixed" data-id="main-footer">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home" class="ui-btn-active ui-state-persist">Utama</a></li>
+                    <li><a href="#personal" data-icon="user" >Peribadi</a></li>
+                    <li><a href="#skills" data-icon="user" >Skills</a></li>
+                    <li><a href="#contact" data-icon="user" >Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div data-role="page" id="personal">
+        <div data-role="header" data-add-back-btn="true" data-theme="b">
+             <h1>Personal</h1>
+        </div>
+
+        <div class="hero-banner">
+            <img src="Screenshot 2025-03-02 015631.png" alt="pic1">
+            <h2>Siah Kai Liang</h2>
+            <p>Jabatan Teknologi Maklumat & Komunikasi</p>
+        </div>
+
+        <div data-role="main" class="ui-content">
+            <ul data-roles="listview" data-inset="true">
+                <li data-role="list-divider">Personal Details</li>
+                <li><b>Name: </b>Siah Kai Liang</li>
+                <li><b>Progarm: </b>Diploma in Information technology</li>
+                <li><b>Email: </b>siahkailiang8735@gmail.com</li>
+                <li><b>Phone </b>0182998735</li>
+                <hr>
+                <li><b>Institution: </b>Politeknik Seberang Perai</li>
+            </ul>
+
+        </div>
+
+         <div data-role="footer" data-position="fixed" data-id="main-footer">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home" >Utama</a></li>
+                    <li><a href="#personal" data-icon="user" class="ui-btn-active ui-state-persist">Peribadi</a></li>
+                    <li><a href="#skills" data-icon="user" >Skills</a></li>
+                    <li><a href="#contact" data-icon="user" >Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <!--Skills-->
+
+    <!---Contact Forms-->
+
+    <div data-role="page" id="contact">
+        <div data-role="header" data-add-back-btn="true" data-theme="b">
+            <h1>Conatct Me</h1>
+        </div>
+
+        <div data-role="main" class="ui-content">
+            <form id="contatcForm">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Enter Your message here...." required></textarea>
+                <button type="submit" class="ui-btn ui-btn-b ui-icon-mail ui-btn-icon-left">Send Message</button>
+
+            </form>
+
+            <div data-role="popup" id="popupBerjaya" data-overlay-theme="b" data-theme="a" data-dismissible="false" style="max-width: 400px;">
+                 
+                <div data-role="header" data-theme="b">
+                    <h1>Message Sent</h1>
+                </div>
+
+                <div role="main" class="ui-content" style="text-align:center">
+                    <h3>Success</h3>
+                    <p>Thank You</p>
+                </div>
+            </div>
+        </div>
+
+        <div data-role="footer" data-position="fixed" data-id="main-footer">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home" >Utama</a></li>
+                    <li><a href="#personal" data-icon="user">Peribadi</a></li>
+                    <li><a href="#skills" data-icon="user" >Skills</a></li>
+                    <li><a href="#contact" data-icon="user"  class="ui-btn-active ui-state-persist">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(documnet).on("pagecreate", "#contact",function(){
+            $("#contactForm").on("submit",function(e){
+                e.preventDefault();
+                $("#popupBerjaya").popup("open");
+                this.reset();
+            })
+        })
+    </script>
+
+    
+    
+</body>
+</html>
